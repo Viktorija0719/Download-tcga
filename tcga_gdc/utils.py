@@ -46,7 +46,5 @@ def write_dataframe_both(
     log_fn: Callable[[str], None] = print,
 ) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
-    df.to_csv(outdir / f"{stem}.tsv", sep="\t", index=index)
     df.to_csv(outdir / f"{stem}.csv", index=index)
-    log_fn(f"Wrote {outdir / f'{stem}.tsv'} shape={df.shape}")
     log_fn(f"Wrote {outdir / f'{stem}.csv'} shape={df.shape}")

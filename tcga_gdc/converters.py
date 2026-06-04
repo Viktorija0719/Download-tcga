@@ -229,8 +229,8 @@ class Converters:
             except Exception as exc:
                 failed.append({"sample_id": sid, "file_id": row["file_id"], "file_name": row["file_name"], "error": str(exc)})
 
-        pd.DataFrame(missing).to_csv(self.tables_dir / "rna_missing_downloaded_files.tsv", sep="\t", index=False)
-        pd.DataFrame(failed).to_csv(self.tables_dir / "rna_failed_parse_files.tsv", sep="\t", index=False)
+        pd.DataFrame(missing).to_csv(self.tables_dir / "rna_missing_downloaded_files.csv", index=False)
+        pd.DataFrame(failed).to_csv(self.tables_dir / "rna_failed_parse_files.csv", index=False)
 
         rna_counts = rna_gene_annotation = None
         if count_series:
@@ -244,8 +244,8 @@ class Converters:
                 .sort_values("gene_id")
                 .reset_index(drop=True)
             )
-            rna_gene_annotation.to_csv(self.tables_dir / "rna_gene_annotation.tsv", sep="\t", index=False)
-            self.log(f"Wrote {self.tables_dir / 'rna_gene_annotation.tsv'} shape={rna_gene_annotation.shape}")
+            rna_gene_annotation.to_csv(self.tables_dir / "rna_gene_annotation.csv", index=False)
+            self.log(f"Wrote {self.tables_dir / 'rna_gene_annotation.csv'} shape={rna_gene_annotation.shape}")
         else:
             self.log("No RNA count files were found/parsed.")
 
@@ -276,8 +276,8 @@ class Converters:
             except Exception as exc:
                 failed.append({"sample_id": sid, "file_id": row["file_id"], "file_name": row["file_name"], "error": str(exc)})
 
-        pd.DataFrame(missing).to_csv(self.tables_dir / "mirna_missing_downloaded_files.tsv", sep="\t", index=False)
-        pd.DataFrame(failed).to_csv(self.tables_dir / "mirna_failed_parse_files.tsv", sep="\t", index=False)
+        pd.DataFrame(missing).to_csv(self.tables_dir / "mirna_missing_downloaded_files.csv", index=False)
+        pd.DataFrame(failed).to_csv(self.tables_dir / "mirna_failed_parse_files.csv", index=False)
 
         mirna_counts = mirna_rpm = None
         if count_series:
@@ -338,15 +338,14 @@ class Converters:
 
             snv_tables.append(maf)
 
-        pd.DataFrame(missing).to_csv(self.tables_dir / "snv_missing_downloaded_files.tsv", sep="\t", index=False)
-        pd.DataFrame(failed).to_csv(self.tables_dir / "snv_failed_parse_files.tsv", sep="\t", index=False)
-        pd.DataFrame(empty).to_csv(self.tables_dir / "snv_empty_files.tsv", sep="\t", index=False)
+        pd.DataFrame(missing).to_csv(self.tables_dir / "snv_missing_downloaded_files.csv", index=False)
+        pd.DataFrame(failed).to_csv(self.tables_dir / "snv_failed_parse_files.csv", index=False)
+        pd.DataFrame(empty).to_csv(self.tables_dir / "snv_empty_files.csv", index=False)
 
         snv_maf = snv_binary = None
         if snv_tables:
             snv_maf = pd.concat(snv_tables, ignore_index=True)
             snv_maf["variant_id"] = build_variant_id_from_maf(snv_maf)
-            snv_maf.to_csv(self.tables_dir / "snv_maf_matched.tsv", sep="\t", index=False)
             snv_maf.to_csv(self.tables_dir / "snv_maf_matched.csv", index=False)
             self.log(f"Wrote combined SNV MAF table shape={snv_maf.shape}")
 
@@ -371,8 +370,8 @@ class Converters:
                     .sort_values("variant_id")
                     .reset_index(drop=True)
                 )
-                snv_annot.to_csv(self.tables_dir / "snv_variant_annotation.tsv", sep="\t", index=False)
-                self.log(f"Wrote {self.tables_dir / 'snv_variant_annotation.tsv'} shape={snv_annot.shape}")
+                snv_annot.to_csv(self.tables_dir / "snv_variant_annotation.csv", index=False)
+                self.log(f"Wrote {self.tables_dir / 'snv_variant_annotation.csv'} shape={snv_annot.shape}")
         else:
             self.log("No SNV MAF files were found/parsed.")
 
@@ -434,8 +433,8 @@ class Converters:
                     "error": str(exc),
                 })
 
-        pd.DataFrame(missing).to_csv(self.tables_dir / "methylation_missing_downloaded_files.tsv", sep="\t", index=False)
-        pd.DataFrame(failed).to_csv(self.tables_dir / "methylation_failed_parse_files.tsv", sep="\t", index=False)
+        pd.DataFrame(missing).to_csv(self.tables_dir / "methylation_missing_downloaded_files.csv", index=False)
+        pd.DataFrame(failed).to_csv(self.tables_dir / "methylation_failed_parse_files.csv", index=False)
 
         beta_matrix = probe_annotation = None
         if beta_series:
@@ -445,8 +444,8 @@ class Converters:
 
             if annot_frames:
                 probe_annotation = annot_frames[0].sort_values("probe_id").reset_index(drop=True)
-                probe_annotation.to_csv(self.tables_dir / "methylation_probe_annotation.tsv", sep="\t", index=False)
-                self.log(f"Wrote {self.tables_dir / 'methylation_probe_annotation.tsv'} shape={probe_annotation.shape}")
+                probe_annotation.to_csv(self.tables_dir / "methylation_probe_annotation.csv", index=False)
+                self.log(f"Wrote {self.tables_dir / 'methylation_probe_annotation.csv'} shape={probe_annotation.shape}")
         else:
             self.log("No methylation files were found/parsed.")
 
@@ -508,8 +507,8 @@ class Converters:
             except Exception as exc:
                 failed.append({"sample_id": sid, "file_id": row["file_id"], "file_name": row["file_name"], "error": str(exc)})
 
-        pd.DataFrame(missing).to_csv(self.tables_dir / "cnv_missing_downloaded_files.tsv", sep="\t", index=False)
-        pd.DataFrame(failed).to_csv(self.tables_dir / "cnv_failed_parse_files.tsv", sep="\t", index=False)
+        pd.DataFrame(missing).to_csv(self.tables_dir / "cnv_missing_downloaded_files.csv", index=False)
+        pd.DataFrame(failed).to_csv(self.tables_dir / "cnv_failed_parse_files.csv", index=False)
 
         cn_matrix = gene_annotation = None
         if cn_series:
@@ -519,8 +518,8 @@ class Converters:
 
             if annot_frames:
                 gene_annotation = annot_frames[0].sort_values("gene_id").reset_index(drop=True)
-                gene_annotation.to_csv(self.tables_dir / "cnv_gene_annotation.tsv", sep="\t", index=False)
-                self.log(f"Wrote {self.tables_dir / 'cnv_gene_annotation.tsv'} shape={gene_annotation.shape}")
+                gene_annotation.to_csv(self.tables_dir / "cnv_gene_annotation.csv", index=False)
+                self.log(f"Wrote {self.tables_dir / 'cnv_gene_annotation.csv'} shape={gene_annotation.shape}")
         else:
             self.log("No CNV files were found/parsed.")
 

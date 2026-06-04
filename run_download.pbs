@@ -22,8 +22,8 @@ SCRIPT="${PROJECT_DIR}/run_tcga_download.py"
 OUTDIR="${PROJECT_DIR}/tcga_brca"
 
 GDC_WRAPPER="${PROJECT_DIR}/bin/gdc-client-singularity"
-SIF="/home_beegfs/vikja01/containers/ubuntu20.04.sif"
-GDC_BIN="/home_beegfs/vikja01/tools/gdc-client/gdc-client"
+SIF="${HOME}/containers/ubuntu20.04.sif"
+GDC_BIN="${HOME}/tools/gdc-client/gdc-client"
 
 # Use BeegFS for temporary files, not local /tmp or Torque spool
 TMP_BASE="${PROJECT_DIR}/tmp"

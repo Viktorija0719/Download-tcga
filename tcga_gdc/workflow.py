@@ -266,7 +266,6 @@ class GDCWorkflow:
         manifest = manifest.merge(clinical_df, on="sample_id", how="left", suffixes=("", "_clinical"))
         manifest["has_clinical_metadata"] = manifest["case_id"].notna()
 
-        manifest.to_csv(self.tables_dir / "matched_sample_manifest_with_clinical.tsv", sep="\t", index=False)
         manifest.to_csv(self.tables_dir / "matched_sample_manifest_with_clinical.csv", index=False)
         self.log(f"Wrote integrated matched manifest shape={manifest.shape}")
         return manifest
