@@ -1,0 +1,101 @@
+#!/bin/bash
+#PBS -N tcga_brca_gdc
+#PBS -q long
+#PBS -l nodes=1:ppn=8
+#PBS -l mem=32gb
+#PBS -l walltime=72:00:00
+#PBS -j oe
+#PBS -o tcga_brca_gdc.pbs.log
+
+set -euo pipefail
+
+echo "Job started on: $(date)"
+echo "Running on node: $(hostname)"
+echo "PBS job ID: ${PBS_JOBID:-NA}"
+echo "PBS working directory: ${PBS_O_WORKDIR:-NA}"
+
+# -----------------------------
+# User settings
+# -----------------------------
+PROJECT_DIR="${PBS_O_WORKDIR}"
+SCRIPT="${PROJECT_DIR}/run_tcga_download.py"
+OUTDIR="${PROJECT_DIR}/tcga_brca"
+
+GDC_WRAPPER="${PROJECT_DIR}/bin/gdc-client-singularity"
+SIF="/home_beegfs/vikja01/containers/ubuntu20.04.sif"
+GDC_BIN="/home_beegfs/vikja01/tools/gdc-client/gdc-client"
+
+# Use BeegFS for temporary files, not local /tmp or Torque spool
+TMP_BASE="${PROJECT_DIR}/tmp"
+mkdir -p "${TMP_BASE}"
+
+export TMPDIR="${TMP_BASE}"
+export TEMP="${TMP_BASE}"
+export TMP="${TMP_BASE}"
+export SINGULARITY_TMPDIR="${TMP_BASE}"
+export SINGULARITY_CACHEDIR="${PROJECT_DIR}/singularity_cache"
+
+mkdir -p "${SINGULARITY_CACHEDIR}"
+
+# -----------------------------
+# Prepare output directories
+# -----------------------------
+mkdir -p "${OUTDIR}"
+mkdir -p "${PROJECT_DIR}/bin"
+
+# -----------------------------
+# Load modules
+# -----------------------------
+module purge
+module load anaconda/conda-24.9.2
+module load singularity/3.11.4
+
+# -----------------------------
+# Activate conda environment
+# -----------------------------
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate tcga_gdc
+
+echo "Python: $(which python)"
+python --version
+echo "Singularity: $(which singularity)"
+singularity --version
+echo "TMPDIR: ${TMPDIR}"
+
+# -----------------------------
+# Check required files
+# -----------------------------
+if [[ ! -f "${SCRIPT}" ]]; then
+    echo "ERROR: Python script not found: ${SCRIPT}"
+    exit 1
+fi
+
+if [[ ! -f "${SIF}" ]]; then
+    echo "ERROR: Singularity image not found: ${SIF}"
+    exit 1
+fi
+
+if [[ ! -f "${GDC_BIN}" ]]; then
+    echo "ERROR: gdc-client not found: ${GDC_BIN}"
+    exit 1
+fi
+
+if [[ ! -x "${GDC_BIN}" ]]; then
+    echo "Making gdc-client executable: ${GDC_BIN}"
+    chmod +x "${GDC_BIN}"
+fi
+
+
+# -----------------------------
+# Run TCGA-BRCA workflow
+# -----------------------------
+cd "${PROJECT_DIR}"
+
+python3 "${SCRIPT}" \
+  --outdir "${OUTDIR}" \
+  --gdc-client "${GDC_WRAPPER}" \
+  --project TCGA-BRCA \
+  --modalities rna mirna snv methylation \
+  --n-processes 8
+
+echo "Job finished on: $(date)"
