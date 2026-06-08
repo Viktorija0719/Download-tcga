@@ -287,3 +287,13 @@ python3 run_tcga_download.py \
 
 This creates `metadata/` and `manifests/` but does not download data.
 
+---
+
+## Extra resources
+
+- [GDC Data Portal](https://portal.gdc.cancer.gov/)
+- [Introduction to TCGA (YouTube playlist)](https://www.youtube.com/watch?v=A22GGEQWagc&list=PLjrAghuQ9RiRNqpPDYwY8xqUgzg-Wc6XL&index=1)
+- [TCGA data download tutorial (BTEP Coding Club 2024)](https://bioinformatics.ccr.cancer.gov/docs/btep-coding-club/CC2024/TCGA/TCGA_download/)
+- [Downloading gene expression data from TCGA using R](https://ngs101.com/how-to-download-gene-expression-data-from-tcga-and-gtex-using-r-a-complete-guide-for-cancer-genomics-research/)
+- [GDC API Python examples](https://docs.gdc.cancer.gov/API/Users_Guide/Python_Examples/)
+
